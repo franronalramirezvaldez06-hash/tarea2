@@ -1,0 +1,68 @@
+<aside class="sidebar">
+
+  <!-- ── Logo ── -->
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="4" fill="white" opacity="0.95"/>
+        <path d="M12 4v3M12 17v3M4 12h3M17 12h3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+      </svg>
+    </div>
+    <span class="logo-text">Finspine</span>
+  </div>
+
+  <!-- ── Menú Principal ── -->
+  <nav class="menu-section">
+    <span class="menu-label">Menú Principal</span>
+    <ul class="nav-list">
+      <li class="nav-item" *ngFor="let item of mainMenu">
+        <a [routerLink]="item.route"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path [attr.d]="getPath(item.icon)"/>
+          </svg>
+          <span>{{ item.label }}</span>
+          <span class="badge" *ngIf="item.badge">{{ item.badge }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="divider"></div>
+
+  <!-- ── Otro Menú ── -->
+  <nav class="menu-section">
+    <span class="menu-label">Otro Menú</span>
+    <ul class="nav-list">
+      <li class="nav-item" *ngFor="let item of otherMenu">
+        <a [routerLink]="item.route"
+           routerLinkActive="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path [attr.d]="getPath(item.icon)"/>
+          </svg>
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ── Upgrade Card ── -->
+  <div class="upgrade-card">
+    <div class="upgrade-illustration">
+      <span>🌱💰</span>
+    </div>
+    <div class="upgrade-dots">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="upgrade-title">Cashback Ilimitado</p>
+    <p class="upgrade-desc">2% de reembolso instantáneo en todos tus gastos</p>
+    <button class="upgrade-btn">Actualizar Ahora</button>
+  </div>
+
+</aside>

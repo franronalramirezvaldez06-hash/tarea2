@@ -1,0 +1,66 @@
+<div class="card">
+
+<div class="header">
+
+<h2>Statistics</h2>
+
+<div class="filter">📅 Monthly</div>
+
+</div>
+
+
+
+<div class="legend">
+
+<span class="dot green"></span> Total Income
+
+<span class="dot orange"></span> Total Expenses
+
+</div>
+
+
+
+<div class="chart">
+
+<!-- línea punteada -->
+
+<div class="line"></div>
+
+
+
+<!-- puntos -->
+
+<div class="point green"></div>
+
+<div class="point orange"></div>
+
+
+
+<!-- tooltips -->
+
+<div class="tooltip income">$16,588.51</div>
+
+<div class="tooltip expense">$6,588.51</div>
+
+<!-- gráfico -->
+
+<svg viewBox="0 0 300 150" class="svg">
+<!-- línea verde -->
+<path
+
+d="M0,100 C40,100 60,40 100,60 C140,80 160,120 180,90 C200,60 230,120 260,100 C280,80 300,20 300,20"
+class="line-green"
+/>
+
+<!-- línea naranja -->
+<path
+d="M0,120 C40,90 60,110 100,100 C140,90 160,110 180,130 C200,150 230,90 260,110 C280,120 300,110 300,110"
+class="line-orange"
+/>
+</svg>
+<!-- meses -->
+<div class="months">
+<span *ngFor="let m of months">{{ m }}</span>
+</div>
+</div>
+</div> 

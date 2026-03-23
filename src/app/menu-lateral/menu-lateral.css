@@ -1,0 +1,225 @@
+/* ══════════════════════════════════════
+   Finspine — Menu Lateral Component CSS
+   Angular 17+ / Standalone Component
+══════════════════════════════════════ */
+
+:host {
+  --green-primary:  #4caf7d;
+  --green-light:    #e8f5ee;
+  --green-dark:     #2e7d52;
+  --text-dark:      #1a1a2e;
+  --text-muted:     #8a8fab;
+  --text-label:     #5a607a;
+  --white:          #ffffff;
+  --active-bg:      #1a1a2e;
+  --border-color:   #eceef5;
+  --upgrade-bg:     #d6efe0;
+  --sidebar-width:  260px;
+
+  display: block;
+  width: var(--sidebar-width);
+}
+
+/* ── Sidebar container ── */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 24px;
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 32px;
+}
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--green-primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(76, 175, 125, 0.4);
+  flex-shrink: 0;
+}
+.logo-icon svg { width: 20px; height: 20px; }
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+/* ── Section label ── */
+.menu-section { margin-bottom: 4px; }
+.menu-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 0 12px;
+  margin-bottom: 6px;
+}
+
+/* ── Nav list ── */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Nav item / link ── */
+.nav-item a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-label);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+  cursor: pointer;
+}
+
+.nav-item a:hover {
+  background: var(--green-light);
+  color: var(--green-dark);
+  transform: translateX(3px);
+}
+.nav-item a:hover .nav-icon {
+  color: var(--green-primary);
+}
+
+/* Active state (aplicado por routerLinkActive) */
+.nav-item a.active {
+  background: var(--active-bg);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(26, 26, 46, 0.2);
+}
+.nav-item a.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 26px;
+  background: var(--green-primary);
+  border-radius: 0 4px 4px 0;
+}
+.nav-item a.active .nav-icon {
+  color: var(--green-primary);
+}
+
+/* ── Ícono SVG ── */
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
+/* ── Badge ── */
+.badge {
+  margin-left: auto;
+  background: var(--green-primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 14px 8px;
+}
+
+/* ── Upgrade card ── */
+.upgrade-card {
+  margin-top: 15px;
+  background: var(--upgrade-bg);
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  position: relative;
+}
+.upgrade-illustration {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 40px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.10));
+}
+.upgrade-dots {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.upgrade-dots span {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--green-primary);
+  opacity: 0.35;
+}
+.upgrade-dots span:first-child { opacity: 1; }
+.upgrade-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.upgrade-desc {
+  font-size: 11.5px;
+  color: var(--text-label);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.upgrade-btn {
+  display: block;
+  width: 100%;
+  background: var(--text-dark);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.14s ease;
+  letter-spacing: 0.1px;
+}
+.upgrade-btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+.upgrade-btn:active { transform: translateY(0); }
